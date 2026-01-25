@@ -1,7 +1,7 @@
 header:
   - titles:
       # @start locale config
-      en      : &EN       Archive
+      en      : &EN       Архив
       en-GB   : *EN
       en-US   : *EN
       en-CA   : *EN
@@ -21,7 +21,7 @@ header:
       fr-CH   : *FR
       fr-FR   : *FR
       fr-LU   : *FR
-      tr      : &TR       Arşivdekiler
+      ru      : &RU       Arşivdekiler
       # @end locale config
     url: /archive.html
 
@@ -47,6 +47,6 @@ header:
       fr-CH   : *FR
       fr-FR   : *FR
       fr-LU   : *FR
-      tr      : &TR       Hakkında
+      ru      : &RU       Hakkında
       # @end locale config
     url: /about.html
