@@ -21,7 +21,7 @@ header:
       fr-CH   : *FR
       fr-FR   : *FR
       fr-LU   : *FR
-      ru      : &RU       Arşivdekiler
+      ru      : &RU       Архив
       # @end locale config
     url: /archive.html
 
@@ -47,6 +47,6 @@ header:
       fr-CH   : *FR
       fr-FR   : *FR
       fr-LU   : *FR
-      ru      : &RU       Hakkında
+      ru      : &RU       Обо мне
       # @end locale config
     url: /about.html
