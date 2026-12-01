@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/site';
+
+const isHome = Astro.url.pathname === '/';
+const anchor = (id: string) => `${isHome ? '' : '/'}#${id}`;
+---
+
+<header class="site-header portfolio-header">
+  <div class="header-inner shell">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">{profile.initials}</span>
+      <span class="brand-copy"><strong>{profile.name}</strong><small>{profile.role}</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Основная навигация">
+      <a href={anchor('services')}>Услуги</a>
+      <a href={anchor('demo')}>Демо</a>
+      <a href={anchor('about')}>Обо мне</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Переключить тему" data-theme-toggle>
+        <span class="theme-icon theme-icon-sun"><Icon name="sun" size={17} /></span>
+        <span class="theme-icon theme-icon-moon"><Icon name="moon" size={17} /></span>
+      </button>
+      <a class="header-cta" href={profile.telegram}>Telegram</a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const root = document.documentElement;
+  if (toggle) {
+    const updateButton = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    toggle.addEventListener('click', () => {
+      const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = nextTheme;
+      try { localStorage.setItem('maksov-theme', nextTheme); } catch {}
+      updateButton();
+    });
+    updateButton();
+  }
+</script>

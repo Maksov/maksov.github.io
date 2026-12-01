@@ -1,0 +1,110 @@
+---
+import { scenarios } from '../data/site';
+import Icon from './Icon.astro';
+---
+
+<section class="inference-demo support-demo" aria-labelledby="demo" data-support-demo>
+  <div class="demo-chrome support-chrome">
+    <span><Icon name="network" size={17} /> Техподдержка</span>
+    <span>Учебное демо</span>
+  </div>
+  <div class="demo-body">
+    <h2 id="demo">Разбор обращения</h2>
+    <div class="scenario-controls" role="group" aria-label="Выбери обращение">
+      {scenarios.map((scenario, index) => (
+        <button type="button" data-scenario={scenario.id} aria-pressed={index === 0 ? 'true' : 'false'} aria-controls={`scenario-${scenario.id}`}>
+          {scenario.label}
+        </button>
+      ))}
+    </div>
+
+    {scenarios.map((scenario, index) => (
+      <div class="scenario" id={`scenario-${scenario.id}`} data-scenario-panel={scenario.id} hidden={index !== 0}>
+        <div class="scenario-block">
+          <h3>Обращение</h3>
+          <p>{scenario.question}</p>
+        </div>
+        <div class="scenario-block">
+          <h3>Что говорит инструкция</h3>
+          <p>{scenario.source}</p>
+          <p class="scenario-source">{scenario.sourceTitle}</p>
+        </div>
+        <div class="scenario-draft">
+          <h3>Черновик ответа</h3>
+          <p>{scenario.draft}</p>
+        </div>
+      </div>
+    ))}
+    <p class="scenario-note">Сотрудник проверяет черновик перед отправкой.</p>
+    <p class="sr-only" role="status" data-scenario-status></p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-support-demo]').forEach((demo) => {
+    const buttons = [...demo.querySelectorAll<HTMLButtonElement>('[data-scenario]')];
+    const panels = [...demo.querySelectorAll<HTMLElement>('[data-scenario-panel]')];
+    const status = demo.querySelector('[data-scenario-status]');
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-pressed') === 'true') return;
+        for (const option of buttons) {
+          option.setAttribute('aria-pressed', String(option === button));
+        }
+        for (const panel of panels) {
+          panel.hidden = panel.dataset.scenarioPanel !== button.dataset.scenario;
+        }
+        if (status) status.textContent = `Обращение: ${button.textContent?.trim()}`;
+      });
+    }
+  });
+</script>
+
+<style>
+  .support-demo {
+    color: #f5f0e8;
+    background: #211b30;
+    border: 1px solid #52456a;
+    min-height: 0;
+  }
+
+  .support-chrome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    height: auto;
+    color: #ddd3ed;
+    font: 600 .8rem/1.4 var(--font-sans);
+  }
+
+  .support-chrome span:first-child { display: flex; align-items: center; gap: 8px; }
+  .support-chrome span:last-child { color: #acf0da; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2rem); letter-spacing: -.03em; }
+  h3 { font: 720 .85rem/1.35 var(--font-sans); }
+  p { font-size: .92rem; line-height: 1.55; }
+  .scenario-controls { display: none; }
+  :global(.has-js) .scenario-controls { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0; }
+
+  button {
+    min-height: 40px;
+    padding: 6px 12px;
+    border: 1px solid #79698e;
+    border-radius: 100px;
+    color: #f5f0e8;
+    background: transparent;
+    font-size: .82rem;
+    cursor: pointer;
+  }
+
+  button[aria-pressed='true'] { background: #dcd2ff; border-color: #dcd2ff; color: #261b40; }
+  button:focus-visible { outline-color: #acf0da; }
+  .scenario { margin-top: 16px; }
+  .scenario-block { padding: 11px 0; border-bottom: 1px solid #52456a; }
+  .scenario-block p, .scenario-draft p { margin-top: 6px; }
+  .scenario-source { color: #cdb9f0; font-size: .81rem; }
+  .scenario-draft { margin-top: 14px; padding: 14px; border-radius: 12px; background: #e9e0fb; color: #261b40; }
+  .scenario-note { margin-top: 13px; color: #ddd3ed; font-size: .8rem; }
+</style>

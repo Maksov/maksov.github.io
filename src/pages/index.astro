@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InferenceDemo from '../components/InferenceDemo.astro';
+import { profile, services, stages, faq } from '../data/site';
+---
+
+<BaseLayout>
+  <section class="hero shell portfolio-hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="portfolio-name">{profile.name} <span>·</span> {profile.role}</p>
+      <h1 id="hero-title">AI-ассистенты <em>и автоматизация</em></h1>
+      <div class="hero-bottom">
+        <p>Создаю ассистентов, которые находят ответы в документах и разбирают обращения. Автоматизирую повторяющиеся шаги между сервисами.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href={profile.telegram}>Обсудить задачу в Telegram</a>
+          <a class="button button-ghost" href="#demo">Посмотреть демо</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-demo-wrap"><InferenceDemo /></div>
+  </section>
+
+  <section class="shell portfolio-section" id="services" aria-labelledby="services-title">
+    <div class="portfolio-intro">
+      <h2 id="services-title">Услуги</h2>
+      <p>Начать можно с одной задачи, которую сотрудники сейчас выполняют вручную.</p>
+    </div>
+    <div class="expertise-grid portfolio-services">
+      {services.map((service) => (
+        <article class="expertise-card">
+          <h3>{service.title}</h3>
+          <p>{service.description}</p>
+          <p class="service-example"><strong>Пример</strong> {service.example}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="shell portfolio-section portfolio-process" aria-labelledby="process-title">
+    <h2 id="process-title">Как работаем</h2>
+    <ol class="process-list">
+      {stages.map((stage, index) => (
+        <li><span class="process-number">{index + 1}</span><div><h3>{stage.title}</h3><p>{stage.description}</p></div></li>
+      ))}
+    </ol>
+  </section>
+
+  <div class="portfolio-band">
+    <section class="shell portfolio-section portfolio-about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Обо мне</h2>
+      <p>Меня зовут Максим Овчинников. Работаю с корпоративными системами. Разбираю обращения, анализирую логи, тестирую продукты и проектирую внедрения.</p>
+    </section>
+  </div>
+
+  <section class="shell portfolio-section portfolio-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Вопросы и ответы</h2>
+    <div>
+      {faq.map((item) => (
+        <details>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="contact-section shell portfolio-contact" aria-labelledby="contact-title">
+    <div class="contact-copy">
+      <h2 id="contact-title">Обсудим твою задачу</h2>
+      <p>Напиши, какой шаг ты хочешь автоматизировать и что должно получиться на выходе.</p>
+    </div>
+    <div class="contact-actions">
+      <a class="button button-primary" href={profile.telegram}>Написать в Telegram</a>
+    </div>
+  </section>
+</BaseLayout>
